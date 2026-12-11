@@ -1,0 +1,77 @@
+{
+  "pipeline": [
+    "step0_env",
+    "step1b_vlm",
+    "step2_mesh(triposr)",
+    "step3_ransac",
+    "step4_views",
+    "step4b_spin",
+    "step4c_explode",
+    "step5_report"
+  ],
+  "generated": "2026-08-28T22:22:38.140439",
+  "input_mode": "quad",
+  "n_input_images": 3,
+  "input_images": [
+    "data\\input\\flange_stepped\\front.png",
+    "data\\input\\flange_stepped\\top.png",
+    "data\\input\\flange_stepped\\three_quarter.png"
+  ],
+  "source_image": "data\\input\\flange_stepped\\front.png",
+  "part_type_vlm": "bushing_sleeve",
+  "material_hint": "metal",
+  "notes_vlm": "Two cylindrical holes aligned along the Z-axis.",
+  "units": "normalized_mm (NO Aruco reference in photo) \u2014 ratio-accurate only, +WARNING",
+  "dims_normalized_largest_100": {
+    "axis_max": 100.0,
+    "axis_mid": 54.17,
+    "axis_min": 54.17
+  },
+  "holes": [],
+  "features": [
+    {
+      "type": "plane",
+      "normal": [
+        -0.0,
+        0.0,
+        -1.0
+      ],
+      "inlier_count": 128,
+      "inlier_frac": 0.249,
+      "mean_residual": 0.0
+    },
+    {
+      "type": "cylinder",
+      "radius_norm": 2.7242,
+      "diameter_norm": 5.4485,
+      "axis": [
+        0.8032075304515804,
+        -0.5956993058799662,
+        0.0
+      ],
+      "inlier_count": 82,
+      "inlier_frac": 0.16,
+      "mean_residual": 0.01347
+    }
+  ],
+  "confidence_layers": {
+    "vlm": 0.9,
+    "ransac": 0.8,
+    "standard_sizes": 0.5,
+    "final": 0.77
+  },
+  "final_confidence": 0.77,
+  "deliverables": {
+    "sheet_png": "out/sheet.png",
+    "views_dxf": "out/dxf/views.dxf",
+    "views_dxf_single": "out/dxf/views_single.dxf",
+    "spin_gif": "out/spin/spin.gif",
+    "spin_contact": "out/spin_contact.png",
+    "exploded_png": "out/exploded.png",
+    "exploded_json": "out/exploded.json",
+    "mesh_obj": "out/mesh/flange_stepped.obj"
+  },
+  "warnings": [
+    "units normalized only; aruco reference not present -> no absolute mm"
+  ]
+}

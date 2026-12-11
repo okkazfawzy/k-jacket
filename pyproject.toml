@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kjacket"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy",
+  "scipy",
+  "trimesh",
+  # recon requires open3d in the Python 3.10 env (`.venv310`);
+  # CAD export additionally requires cadquery + ezdxf in the Python 3.13
+  # global stack (not declared here — install those in the target env).
+  "open3d; python_version < '3.13'",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["kjacket*"]

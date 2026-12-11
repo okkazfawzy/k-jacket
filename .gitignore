@@ -1,0 +1,26 @@
+# environments & caches
+.venv*/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.tmp/
+
+# large data & generated outputs
+data/
+jobs/
+out/
+artifacts/
+
+# third-party binaries / cloned repos
+tools/FreeCAD*
+tools/7zr.exe
+src/tsr/
+
+# backups
+*.corrupt
+*.bak
+
+# secrets
+.env
+.env.*

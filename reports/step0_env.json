@@ -1,0 +1,41 @@
+{
+  "date": "2026-08-28",
+  "step": "step0_env",
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "vram_gb": 6.0,
+  "nvidia_driver": "596.36",
+  "cuda_driver": "13.2",
+  "torch_cuda": "13.0",
+  "cuda_available": true,
+  "python": "3.13.5",
+  "triposr_weights": "HuggingFace stabilityai/TripoSR (model.ckpt 1.02GB)",
+  "torchmcubes_build": "hand-built with nvcc 13.3.73 (pip nvidia-cuda-nvcc) + CUDA toolkit headers (pip nvidia-cusparse/cublas/cusolver) + CCCL v3.4.2 headers + C++20; THRUST/CUB ABI namespaces disabled for MSVC",
+  "patch_notes": [
+    "transformers>=5 renamed ViT params: TSR._remap_vit_state_keys maps ckpt transformers-4.35 names to 5.x",
+    "torchmcubes not on PyPI; built locally"
+  ],
+  "test": {
+    "chair.obj_verts": 41946,
+    "chair.obj_faces": 83727,
+    "chair_extents": [
+      0.5991,
+      0.5687,
+      1.0691
+    ]
+  },
+  "packages": {
+    "torch": "2.13.0+cu130",
+    "torchvision": "0.28.0+cu130",
+    "transformers": "5.16.1",
+    "trimesh": "5.0.0",
+    "opencv-python": "5.0.0.93",
+    "scipy": "1.18.1",
+    "numpy": "2.5.2",
+    "huggingface_hub": "1.29.0",
+    "rembg": "2.0.81",
+    "onnxruntime": "1.29.0",
+    "xatlas": "0.0.11",
+    "torchmcubes": "missing: No package metadata was found for torchmcubes",
+    "moderngl": "5.12.0"
+  }
+}

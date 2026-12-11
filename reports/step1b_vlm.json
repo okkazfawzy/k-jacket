@@ -1,0 +1,26 @@
+{
+  "part_type": "bushing_sleeve",
+  "material_hint": "metal",
+  "num_holes": 2,
+  "main_direction": "+Z",
+  "dominant_primitive": "cylinder",
+  "symmetry": [
+    "Z"
+  ],
+  "dims_normalized_mm": [
+    30,
+    40,
+    60
+  ],
+  "notes": "Two cylindrical holes aligned along the Z-axis.",
+  "confidence": 0.95,
+  "raw_answer": "{\n  \"part_type\": \"bushing_sleeve\",\n  \"material_hint\": \"metal\",\n  \"num_holes\": 2,\n  \"main_direction\": \"+Z\",\n  \"dominant_primitive\": \"cylinder\",\n  \"symmetry\": [\"Z\"],\n  \"dims_normalized_mm\": [30, 40, 60],\n  \"notes\": \"Two cylindrical holes aligned along the Z-axis.\",\n  \"confidence\": 0.95\n}\n",
+  "_meta": {
+    "model": "Qwen2.5-VL-3B-Instruct-AWQ",
+    "backend": "awq/gemm",
+    "load_time_s": 83.3,
+    "generate_time_s": 22.6,
+    "vram_mb": 3434.6,
+    "image": "data\\input\\flange_stepped\\front.png"
+  }
+}

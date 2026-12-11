@@ -1,0 +1,11 @@
+{
+  "stem": "flange_stepped",
+  "mesh": "out/mesh/flange_stepped.obj",
+  "mesh_name": "flange_stepped.obj",
+  "images": [
+    "data\\input\\flange_stepped\\front.png",
+    "data\\input\\flange_stepped\\top.png",
+    "data\\input\\flange_stepped\\three_quarter.png"
+  ],
+  "n": 3
+}
