@@ -98,6 +98,46 @@ An established research dataset (4,644 XYZ point clouds from real plants):
 
 ---
 
+### 4.3 Getting the data after cloning
+
+`data/` is not stored in git (about 18 GB on the development machine). Run these from the project root, in PowerShell.
+
+**Step 1: Pipework dataset (required, 2.55 GB zip)**
+
+1. Download the zip from [Google Drive](https://drive.google.com/file/d/1CtWhJVi-Sycul312dGTrKigyUyw8YPO7).
+2. Save it as `data\datasets\pipework_original.zip`.
+3. Extract it so that the family folders sit directly under `data\datasets\pipework_full\` (for example `data\datasets\pipework_full\Elbow 90\`). There are 17 family folders.
+
+**Step 2: 7-family subset (only for retraining the valve/flange/sleeve model)**
+
+```powershell
+foreach ($f in "BlindFlange","Flange","Flange WN","OrificeFlange","Pipe","Safety Valve","Valve") {
+    Copy-Item "data\datasets\pipework_full\$f" "data\datasets\pipework\$f" -Recurse
+}
+```
+
+**Step 3: generated data (nothing to download)**
+
+```powershell
+python scripts\gen_synthetic.py --kind sleeve --out data\synthetic
+python scripts\gen_synthetic.py --kind flange --out data\synthetic
+python tools\make_calib_set.py                     # data\synth_calib
+python -m tools.prepare_elbow_data --seed 42       # data\elbow_classifier (needs step 1)
+```
+
+**Step 4: vision-language model (only for `src\step1b_vlm.py`, about 3.3 GB)**
+
+```powershell
+pip install huggingface_hub
+python -c "from huggingface_hub import snapshot_download; snapshot_download('Qwen/Qwen2.5-VL-3B-Instruct-AWQ', local_dir='data/models/qwen25vl3b_awq')"
+```
+
+`src\step1b_vlm.py` expects the project at `E:\poc`; if you cloned it elsewhere, edit `MODEL_PATH` in that file.
+
+The trained classifiers in `models\` come with the repository. Experimental scans in `data\input\` have no download source; ask the project owner for them.
+
+---
+
 ## 5) Current development status (important for the engineer)
 
 ### ✔ Completed and tested
